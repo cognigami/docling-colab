@@ -1,7 +1,8 @@
-# Harvests tooling
+# Docling on Google Colab
 
-Extract PDFs and page images on Colab T4. Publish Markdown locally, with
-original-page PNGs for durable PDF jobs. Keep the source unchanged.
+Extract PDFs and page images by using a Google Colab T4. Yes, this works on the 
+free tier. Publish Markdown locally, with original-page PNGs for durable PDF jobs.
+Keeps the source unchanged.
 
 Python 3.12+ and uv are required. Local validation of the optional Pi worker also
 requires Node.js 22.19+. Hosted review uses an authenticated Pi installation and
