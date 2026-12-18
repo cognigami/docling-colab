@@ -1,0 +1,24 @@
+{
+  "$piExtensionKit": {
+    "projectOverlays": [
+      {
+        "name": "harvests Colab CLI",
+        "when": { "path": "/absolute/path/to/harvests" },
+        "config": {
+          "stdinExecTools": [
+            {
+              "name": "colab",
+              "command": [
+                "uv", "run", "--locked", "--project",
+                "/absolute/path/to/harvests", "colab"
+              ],
+              "argsParam": "args",
+              "sandbox": false,
+              "description": "Run the harvests project's locked Google Colab CLI. Pass only CLI arguments in args. Tool availability does not authorize Google sign-in, PDF uploads, runtime provisioning, or remote execution. Timeout or cancellation does not prove remote work stopped; reconcile the original named session before retrying."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

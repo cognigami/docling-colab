@@ -1,0 +1,7 @@
+# Installed only on the remote Colab runtime, not in the local uv environment.
+# Direct versions are pinned; other transitive dependencies and model downloads are not.
+docling[vlm]==2.159.0
+# Match the CPU-only serializer regression tests and archived Docling schema 1.13.
+docling-core==2.110.0
+# Native Granite Docling V2 architecture; older Transformers cannot load the 2B model.
+transformers==5.23.0

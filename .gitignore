@@ -1,7 +1,46 @@
-# Byte-compiled / optimized / DLL files
+# Local environments, caches and generated artifacts.
+.venv/
 __pycache__/
-*.py[codz]
-*$py.class
+*.py[cod]
+.ruff_cache/
+.cache/
+artifacts/
+
+# Secrets and machine-local state; review examples before explicitly adding them.
+.env
+.env.*
+.DS_Store
+.unipi*
+/.jj/
+
+# Sources, collected material, outputs and durable operational state stay local.
+/pdf/
+/jobs/
+/docs/investigations/
+
+# Root-level notes stay local; only project documentation is shared.
+/*.md
+!/README.md
+!/AGENTS.md
+
+# Only synthetic test data is distributed.
+/tests/fixtures/*
+!/tests/fixtures/headerless_table.json
+
+# Share the operator template, not local grants/configuration.
+/config/*
+!/config/colab.sandbox.jsonc
+
+# Share the PDF workflow, not unrelated Pi settings, resources or skill secrets.
+/.pi/*
+!/.pi/prompts/
+!/.pi/skills/
+/.pi/prompts/*
+!/.pi/prompts/pdf.md
+/.pi/skills/*
+!/.pi/skills/colab-docling/
+/.pi/skills/colab-docling/*
+!/.pi/skills/colab-docling/SKILL.md
 
 # C extensions
 *.so

@@ -1,0 +1,61 @@
+#!/bin/bash
+# Submit the project-local /pdf workflow; the detached runner owns the job.
+set -euo pipefail
+
+usage() {
+    printf '%s\n' \
+        'Usage: ./extract NAME [PROJECT] [OPTIONS...]' \
+        '       ./extract FILE [PROJECT] [--enhance] [--review-pages PAGES]' \
+        '' \
+        'Bare NAME defaults to pdf/NAME.pdf, project NAME, with --enhance.' \
+        'Example: ./extract core_content' \
+        'Explicit file paths keep /pdf defaults (Granite, no Sol unless selected).' \
+        'Run headlessly, submit the detached job, then return to the shell.' \
+        'Relative paths use this repository. Existing outputs are not overwritten.'
+}
+
+if (( $# == 0 )); then
+    usage >&2
+    exit 2
+fi
+if [[ $1 == --help || $1 == -h ]]; then
+    usage
+    exit 0
+fi
+
+# Pi must discover this repository's prompt, skill and project configuration.
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+
+# A bare stem is the enhanced convenience form; explicit paths stay unchanged.
+if [[ -n $1 && $1 != */* && $1 != *.* && $1 != -* ]]; then
+    name=$1
+    shift
+    if (( $# == 0 )) || [[ $1 == -* ]]; then
+        set -- "pdf/$name.pdf" "$name" "$@"
+    else
+        set -- "pdf/$name.pdf" "$@"
+    fi
+    enhancement_selected=false
+    for argument in "$@"; do
+        case $argument in
+            --enhance|--review-pages|--review-pages=*) enhancement_selected=true ;;
+        esac
+    done
+    if [[ $enhancement_selected == false ]]; then
+        set -- "$@" --enhance
+    fi
+fi
+
+prompt='/pdf'
+for argument in "$@"; do
+    # Pi's quoted arguments escape matching quotes, not ordinary backslashes.
+    # Keep trailing backslashes outside the closing quote so they cannot eat it.
+    trailing=''
+    while [[ $argument == *\\ ]]; do
+        argument=${argument%\\}
+        trailing+='\'
+    done
+    argument=${argument//\"/\\\"}
+    prompt+=" \"$argument\"$trailing"
+done
+exec pi --print "$prompt"

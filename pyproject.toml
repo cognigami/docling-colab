@@ -1,0 +1,23 @@
+[project]
+name = "harvests"
+version = "0.1.0"
+description = "Local tools for collecting and extracting source material"
+requires-python = ">=3.12"
+dependencies = [
+    "google-colab-cli>=0.8.1",
+    "pillow>=10.0.0",
+    "pypdfium2>=4.30.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py312"
+include = ["scripts/**/*.py", "tests/**/*.py"]
+
+[dependency-groups]
+dev = [
+    "docling-core==2.110.0",
+    "ruff>=0.17.7",
+]
